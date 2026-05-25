@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const market_controller_1 = require("../controllers/market.controller");
+const validate_middleware_1 = require("../middleware/validate.middleware");
+const market_validators_1 = require("../validators/market.validators");
+const router = (0, express_1.Router)();
+router.get('/quote', (0, validate_middleware_1.validate)(market_validators_1.quoteQuerySchema, 'query'), market_controller_1.getQuote);
+router.get('/search', (0, validate_middleware_1.validate)(market_validators_1.searchQuerySchema, 'query'), market_controller_1.search);
+router.get('/history', (0, validate_middleware_1.validate)(market_validators_1.historyQuerySchema, 'query'), market_controller_1.getHistory);
+exports.default = router;
